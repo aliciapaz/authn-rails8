@@ -23,6 +23,20 @@
   </head>
 
   <body>
+
+  <p><%= notice %></p>
+  <p><%= alert %></p>
+
+    <%= link_to 'Home', root_path %>
+    <%= link_to 'Dashboard', dashboard_path %>
+
+    <% if authenticated? %>
+      <p>Signed in as <%= Current.user.email_address %></p>
+      <%= button_to 'Sign out', session_path(Current.session), method: :delete %>
+    <% else %>
+      <%= link_to 'Sign in', new_session_path %>
+      <%= link_to 'Sign Up', new_user_path %>
+    <% end %>
     <%= yield %>
   </body>
 </html>
